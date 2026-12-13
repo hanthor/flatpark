@@ -1,0 +1,23 @@
+id: org.tunaos.Remote
+name: Tuna Remote
+summary: Quick Assist style remote support for GNOME and TunaOS
+website: https://github.com/tuna-os/tuna-remote
+source_url: https://github.com/tuna-os/tuna-remote
+build:
+  manifest: org.tunaos.Remote.yml
+  branch: stable
+  mode: extra-data
+catalog:
+  category: Network
+  tags:
+    - Remote Desktop
+    - Remote Support
+    - GNOME
+    - P2P
+    - TunaOS
+update:
+  command: ./resolve-update.sh
+policy:
+  proprietary: false
+  extra_data_first: true
+  dangerous_permissions: []

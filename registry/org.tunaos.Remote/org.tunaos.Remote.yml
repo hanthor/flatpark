@@ -1,0 +1,42 @@
+id: org.tunaos.Remote
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: tuna-remote
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.portal.Desktop
+modules:
+  - name: tuna-remote
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - ln -s /app/extra/app/bin/tuna-remote /app/bin/tuna-remote
+      - install -Dm644 org.tunaos.Remote.desktop /app/share/applications/org.tunaos.Remote.desktop
+      - install -Dm644 org.tunaos.Remote.metainfo.xml /app/share/metainfo/org.tunaos.Remote.metainfo.xml
+      - install -Dm644 org.tunaos.Remote.svg /app/share/icons/hicolor/scalable/apps/org.tunaos.Remote.svg
+    sources:
+      # BEGIN MANAGED EXTRA-DATA
+      - type: extra-data
+        filename: tuna-remote-x86_64.tar.gz
+        only-arches:
+          - x86_64
+        url: https://github.com/tuna-os/tuna-remote/releases/download/v0.1.0/tuna-remote-x86_64.tar.gz
+        sha256: 72ec08db8103e0e59bc327f9a5fd47d15de19d4ad1d1d69463df4cf405e43058
+        size: 8945136
+      # END MANAGED EXTRA-DATA
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: org.tunaos.Remote.desktop
+      - type: file
+        path: org.tunaos.Remote.metainfo.xml
+      - type: file
+        path: org.tunaos.Remote.svg
